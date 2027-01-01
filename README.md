@@ -179,6 +179,27 @@ key codes so they keep working with a Persian keyboard layout.
   as a bundle resource and wired into the file association by
   [`src-tauri/nsis/hooks.nsh`](src-tauri/nsis/hooks.nsh)).
 
+## Installation
+
+### Windows 10/11
+
+Download the latest release from [GitHub Releases](https://github.com/DaneshJoy/markdown-studio/releases):
+
+1. Download `Markdown Studio_<version>_x64-setup.exe` from the latest release.
+2. Run the installer and follow the prompts.
+3. Launch **Markdown Studio** from the Start menu or the desktop shortcut.
+
+The installer registers `.md`, `.markdown`, `.mdown` and `.mkd` file
+associations with their own **Markdown Document** icon. A portable
+`markdown-studio.exe` is also attached to each release; it runs without
+installation, but file associations are only registered by the installer.
+
+### Linux
+
+Linux packages (`.deb`, `.AppImage`) are not attached to Windows-built releases
+yet; build them from source on Linux as described in
+[Building the desktop app](#building-the-desktop-app).
+
 ## Prerequisites
 
 | Tool | Version used | Notes |
@@ -203,7 +224,7 @@ Platform requirements for Tauri 2:
 > **Rust 1.96 note:** `src-tauri/Cargo.lock` pins `cargo-platform` to `0.3.3`
 > because `0.3.5` requires rustc 1.97. Keep `Cargo.lock` under version control.
 
-## Install and run
+## Run from source
 
 ```bash
 npm install            # frontend dependencies
@@ -242,7 +263,7 @@ npm run tauri build
 Outputs (verified for 1.0.0):
 
 - executable: `src-tauri/target/release/markdown-studio.exe`
-- NSIS installer: `src-tauri/target/release/bundle/nsis/Markdown Studio_1.0.0_x64-setup.exe` (4.76 MiB)
+- NSIS installer: `src-tauri/target/release/bundle/nsis/Markdown Studio_1.0.0_x64-setup.exe` (4.70 MiB)
 
 `src-tauri/tauri.windows.conf.json` restricts Windows bundling to NSIS (no
 MSI target) and attaches the `nsis/hooks.nsh` installer hook that points the

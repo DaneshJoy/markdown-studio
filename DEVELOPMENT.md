@@ -279,7 +279,7 @@ Verified for 1.0.0 on Windows 10.0.26300 (x64):
 
 - `src-tauri/target/release/markdown-studio.exe`
 - `src-tauri/target/release/bundle/nsis/Markdown Studio_1.0.0_x64-setup.exe`
-  (4.76 MiB, produced by `makensis`)
+  (4.70 MiB, produced by `makensis`)
 - resource `src-tauri/target/release/file-icon.ico` next to the exe
 
 `src-tauri/tauri.windows.conf.json` sets `bundle.targets` to `["nsis"]` and

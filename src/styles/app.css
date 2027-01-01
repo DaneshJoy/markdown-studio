@@ -1388,6 +1388,7 @@ body {
   box-shadow: 0 0 0 2px var(--ms-accent-soft);
 }
 .ms-range {
+  flex: none;
   width: 150px;
   accent-color: var(--ms-accent);
   cursor: pointer;
@@ -1399,8 +1400,10 @@ body {
   cursor: pointer;
 }
 .ms-value {
-  min-width: 44px;
+  flex: none;
+  width: 3.75rem;
   text-align: end;
+  white-space: nowrap;
   font-size: 12px;
   color: var(--ms-fg-muted);
   font-variant-numeric: tabular-nums;
