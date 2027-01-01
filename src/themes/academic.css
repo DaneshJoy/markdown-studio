@@ -1,0 +1,105 @@
+/* ==========================================================================
+   Theme: Academic
+   Warm ivory paper, burgundy accents and classical serif headings, built for papers, theses and long-form Persian or English writing.
+   ========================================================================== */
+
+:root[data-theme="academic"] {
+  color-scheme: light;
+
+  /* Application chrome */
+  --ms-bg: #fbf9f4;
+  --ms-bar-bg: #f3efe5;
+  --ms-surface: #ede8da;
+  --ms-surface-2: #e3dcc9;
+  --ms-fg: #24211c;
+  --ms-fg-muted: #6c6457;
+  --ms-border: #d9d1bf;
+  --ms-accent: #7b2d26;
+  --ms-accent-fg: #ffffff;
+  --ms-accent-soft: rgba(123, 45, 38, 0.09);
+  --ms-danger: #a4262c;
+  --ms-shadow: 0 8px 24px rgba(50, 35, 20, 0.16);
+  --ms-font-ui: var(--ms-ui-font, "Inter Variable", "Vazirmatn Variable", -apple-system, "Segoe UI", "Noto Sans", system-ui, sans-serif);
+
+  /* Document design tokens */
+  --ms-content-width: 46rem;
+  --ms-page-pad-y: 3.25rem;
+  --ms-page-pad-x: 3.5rem;
+  --ms-doc-bg: #fbf9f4;
+  --ms-doc-fg: #24211c;
+  --ms-doc-heading-fg: #1c1813;
+  --ms-doc-heading-font: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, "Vazirmatn Variable", serif;
+  --ms-doc-heading-weight: 700;
+  --ms-doc-h1-rule: #2f2a22;
+  --ms-doc-h2-rule: #cfc5b1;
+  --ms-doc-link: #7b2d26;
+  --ms-doc-link-hover: #5a1e18;
+  --ms-doc-inline-code-bg: rgba(120, 100, 70, 0.13);
+  --ms-doc-inline-code-fg: #3a3228;
+  --ms-doc-code-block-bg: #f4f0e6;
+  --ms-doc-code-border: #d9d1bf;
+  --ms-doc-code-fg: #2f2a22;
+  --ms-doc-blockquote-bg: rgba(123, 45, 38, 0.045);
+  --ms-doc-blockquote-border: #7b2d26;
+  --ms-doc-blockquote-fg: #514a3f;
+  --ms-doc-table-head-bg: #f0ebde;
+  --ms-doc-table-border: #cfc5b1;
+  --ms-doc-table-stripe: rgba(80, 60, 30, 0.03);
+  --ms-doc-hr: #c8bea9;
+  --ms-doc-selection: rgba(123, 45, 38, 0.2);
+}
+
+:root[data-theme="academic"] .rst-editor {
+  --rst-bg: var(--ms-doc-bg);
+  --rst-fg: var(--ms-doc-fg);
+  --rst-accent: var(--ms-doc-link);
+  --rst-selection: var(--ms-doc-selection);
+  --rst-code-bg: var(--ms-doc-inline-code-bg);
+  --rst-surface: #f3efe5;
+  --rst-surface-2: #e9e3d4;
+  --rst-fg: #24211c;
+  --rst-fg-muted: #6c6457;
+  --rst-border: #d9d1bf;
+  --rst-accent: #7b2d26;
+  --rst-accent-fg: #ffffff;
+  --rst-danger: #a4262c;
+  --rst-warning: #8a5a00;
+  --rst-success: #3f6212;
+  --rst-shadow: 0 1px 3px rgba(50, 35, 20, 0.12), 0 10px 28px rgba(50, 35, 20, 0.16);
+  --rst-focus-ring: 0 0 0 2px #fbf9f4, 0 0 0 4px rgba(123, 45, 38, 0.45);
+  --rst-invisible: #8a5a00;
+  --rst-gutter-bg: #f4f0e6;
+  --rst-active-line: rgba(123, 45, 38, 0.05);
+  --rst-radius: 3px;
+  --rst-syntax-keyword: #7b2d26;
+  --rst-syntax-string: #3f6212;
+  --rst-syntax-number: #8a4b08;
+  --rst-syntax-comment: #8a8172;
+  --rst-syntax-function: #1f4f7a;
+  --rst-syntax-type: #5b3a8c;
+  --rst-syntax-property: #8a4b08;
+
+  /* Typography follows the user's settings; theme values are the fallback. */
+  --rst-font-size: var(--ms-font-size-en, 17px);
+  --rst-line-height: var(--ms-line-height, 1.7);
+  --rst-ui-font-size: 13px;
+  --rst-font-sans: var(--ms-font-persian, "Vazirmatn Variable", "Noto Sans Arabic", Tahoma, sans-serif);
+  --rst-content-font: var(--ms-font-english, "Inter Variable", "Vazirmatn Variable", "Segoe UI", Arial, sans-serif);
+  --rst-font-mono: var(--ms-font-code, "JetBrains Mono Variable", Consolas, "Liberation Mono", monospace);
+  --rst-content-font-mono: var(--ms-font-code, "JetBrains Mono Variable", Consolas, "Liberation Mono", monospace);
+}
+
+/* Academic's editorial character: classical headings, italic serif block quotes, quiet tables. */
+:root[data-theme="academic"] .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-content) h1 {
+  border-bottom-width: 2px;
+  letter-spacing: -0.015em;
+}
+:root[data-theme="academic"] .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-content) h2 {
+  letter-spacing: -0.01em;
+}
+:root[data-theme="academic"] .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-content) blockquote {
+  font-style: italic;
+}
+:root[data-theme="academic"] .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-content) blockquote :is(em, i) {
+  font-style: normal;
+}

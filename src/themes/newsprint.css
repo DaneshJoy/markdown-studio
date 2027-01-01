@@ -1,0 +1,102 @@
+/* ==========================================================================
+   Theme: Newsprint
+   Warm paper, ink text and serif typography for long-form reading; Persian falls through to Vazirmatn.
+   ========================================================================== */
+
+:root[data-theme="newsprint"] {
+  color-scheme: light;
+
+  /* Application chrome */
+  --ms-bg: #f6f1e4;
+  --ms-bar-bg: #ece5d3;
+  --ms-surface: #e9e1ce;
+  --ms-surface-2: #e0d5be;
+  --ms-fg: #2a241b;
+  --ms-fg-muted: #6f6353;
+  --ms-border: #d3c7ad;
+  --ms-accent: #9a3412;
+  --ms-accent-fg: #fff8ef;
+  --ms-accent-soft: rgba(154, 52, 18, 0.1);
+  --ms-danger: #b91c1c;
+  --ms-shadow: 0 6px 20px rgba(60, 44, 20, 0.18);
+  --ms-font-ui: var(--ms-ui-font, "Inter Variable", "Vazirmatn Variable", -apple-system, "Segoe UI", "Noto Sans", system-ui, sans-serif);
+
+  /* Document design tokens */
+  --ms-content-width: 44rem;
+  --ms-page-pad-y: 3rem;
+  --ms-page-pad-x: 3.5rem;
+  --ms-doc-bg: #f6f1e4;
+  --ms-doc-fg: #2a241b;
+  --ms-doc-heading-fg: #241a12;
+  --ms-doc-heading-font: Georgia, "Iowan Old Style", "Palatino Linotype", "Noto Serif", "Vazirmatn Variable", serif;
+  --ms-doc-heading-weight: 700;
+  --ms-doc-h1-rule: #2a241b;
+  --ms-doc-h2-rule: #b9a98c;
+  --ms-doc-link: #8f3a1c;
+  --ms-doc-link-hover: #6f2a10;
+  --ms-doc-inline-code-bg: rgba(120, 90, 40, 0.12);
+  --ms-doc-inline-code-fg: #3a2c1c;
+  --ms-doc-code-block-bg: #efe8d8;
+  --ms-doc-code-border: #d3c7ad;
+  --ms-doc-code-fg: #2a241b;
+  --ms-doc-blockquote-bg: rgba(255, 255, 255, 0.35);
+  --ms-doc-blockquote-border: #b9a98c;
+  --ms-doc-blockquote-fg: #5e5344;
+  --ms-doc-table-head-bg: #ece5d3;
+  --ms-doc-table-border: #c9bca0;
+  --ms-doc-table-stripe: rgba(120, 90, 40, 0.04);
+  --ms-doc-hr: #b9a98c;
+  --ms-doc-selection: rgba(154, 52, 18, 0.2);
+}
+
+:root[data-theme="newsprint"] .rst-editor {
+  --rst-bg: var(--ms-doc-bg);
+  --rst-fg: var(--ms-doc-fg);
+  --rst-accent: var(--ms-doc-link);
+  --rst-selection: var(--ms-doc-selection);
+  --rst-code-bg: var(--ms-doc-inline-code-bg);
+  --rst-surface: #ece5d3;
+  --rst-surface-2: #e2d8c2;
+  --rst-fg: #2a241b;
+  --rst-fg-muted: #6f6353;
+  --rst-border: #d3c7ad;
+  --rst-accent: #9a3412;
+  --rst-accent-fg: #fff8ef;
+  --rst-danger: #b91c1c;
+  --rst-warning: #92400e;
+  --rst-success: #3f6212;
+  --rst-shadow: 0 1px 3px rgba(60, 44, 20, 0.14), 0 10px 28px rgba(60, 44, 20, 0.18);
+  --rst-focus-ring: 0 0 0 2px #f6f1e4, 0 0 0 4px rgba(154, 52, 18, 0.45);
+  --rst-invisible: #92400e;
+  --rst-gutter-bg: #efe8d8;
+  --rst-active-line: rgba(120, 90, 40, 0.06);
+  --rst-radius: 4px;
+  --rst-syntax-keyword: #8b2c2c;
+  --rst-syntax-string: #2f6b3a;
+  --rst-syntax-number: #8a4b08;
+  --rst-syntax-comment: #7c7263;
+  --rst-syntax-function: #5b3a8c;
+  --rst-syntax-type: #1f5f7a;
+  --rst-syntax-property: #8a4b08;
+
+  /* Typography follows the user's settings; theme values are the fallback. */
+  --rst-font-size: var(--ms-font-size-en, 17px);
+  --rst-line-height: var(--ms-line-height, 1.7);
+  --rst-ui-font-size: 13px;
+  --rst-font-sans: var(--ms-font-persian, "Vazirmatn Variable", "Noto Sans Arabic", Tahoma, sans-serif);
+  --rst-content-font: var(--ms-font-english, "Inter Variable", "Vazirmatn Variable", "Segoe UI", Arial, sans-serif);
+  --rst-font-mono: var(--ms-font-code, "JetBrains Mono Variable", Consolas, "Liberation Mono", monospace);
+  --rst-content-font-mono: var(--ms-font-code, "JetBrains Mono Variable", Consolas, "Liberation Mono", monospace);
+}
+
+/* Newsprint's editorial voice: ruled H1, italic pull-quotes, hairline tables. */
+:root[data-theme="newsprint"] .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-content) h1 {
+  border-bottom-width: 2px;
+  letter-spacing: -0.01em;
+}
+:root[data-theme="newsprint"] .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-content) blockquote {
+  font-style: italic;
+}
+:root[data-theme="newsprint"] .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-content) blockquote :is(em, i) {
+  font-style: normal;
+}

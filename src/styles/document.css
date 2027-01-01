@@ -1,0 +1,421 @@
+/* ==========================================================================
+   Document presentation shared by every theme (built-in and custom).
+   Intentionally unlayered: Raasta ships all of its CSS inside `@layer raasta`,
+   so unlayered rules here win without !important and without patching Raasta.
+
+   Inputs (set by themes in src/themes/*.css, custom theme CSS, or at runtime):
+     --ms-content-width, --ms-page-pad-y, --ms-page-pad-x
+     --ms-doc-bg, --ms-doc-fg, --ms-doc-heading-*, --ms-doc-h1-rule, --ms-doc-h2-rule
+     --ms-doc-link, --ms-doc-link-hover, --ms-doc-inline-code-*, --ms-doc-code-*
+     --ms-doc-blockquote-*, --ms-doc-table-*, --ms-doc-hr, --ms-doc-selection
+     --ms-font-persian, --ms-font-english, --ms-font-code
+     --ms-font-size-fa, --ms-font-size-en, --ms-font-size-code, --ms-line-height
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Editor frame -> borderless writing page (Typora-like)
+   -------------------------------------------------------------------------- */
+.app .rst-editor {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: var(--ms-doc-bg);
+  color: var(--ms-doc-fg);
+}
+.app .rst-editor:focus-within:not([data-fullscreen="true"]) {
+  border-color: transparent;
+  box-shadow: none;
+}
+.app .rst-editor :is(.rst-wysiwyg, .rst-split, .rst-split-pane, .rst-split-source, .rst-split-preview, .rst-preview, .rst-source, .rst-engine-host) {
+  background-color: var(--ms-doc-bg);
+}
+.app .rst-editor .rst-split-divider {
+  background-color: var(--ms-border);
+}
+
+/* --------------------------------------------------------------------------
+   2. Page geometry and base typography
+   -------------------------------------------------------------------------- */
+.app .rst-editor .rst-wysiwyg .ProseMirror {
+  box-sizing: border-box;
+  max-width: var(--ms-content-width, 50rem);
+  padding: calc(var(--ms-page-pad-y, 2.5rem) + var(--rst-find-space, 0px)) var(--ms-page-pad-x, 3rem) 8rem;
+  font-family: var(--ms-font-persian);
+  font-size: var(--ms-font-size-fa, 16px);
+  line-height: var(--ms-line-height, 1.7);
+  color: var(--ms-doc-fg);
+  caret-color: var(--ms-doc-link);
+  --ms-heading-base: var(--ms-font-size-fa, 16px);
+}
+
+.app .rst-editor .rst-split-preview .rst-preview {
+  padding: 0;
+}
+.app .rst-editor .rst-preview > .rst-content {
+  box-sizing: border-box;
+  max-width: var(--ms-content-width, 50rem);
+  margin-inline: auto;
+  padding: var(--ms-page-pad-y, 2.5rem) var(--ms-page-pad-x, 3rem) 8rem;
+  font-family: var(--ms-font-persian);
+  font-size: var(--ms-font-size-fa, 16px);
+  line-height: var(--ms-line-height, 1.7);
+  color: var(--ms-doc-fg);
+  --ms-heading-base: var(--ms-font-size-fa, 16px);
+}
+
+/* --------------------------------------------------------------------------
+   3. Direction-aware body typography
+   Persian/Latin runs get their own configured family and size while mixed
+   paragraphs keep their base size. Raasta marks blocks with `dir` (preview)
+   or `data-rst-dir` (WYSIWYG editor).
+   -------------------------------------------------------------------------- */
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content)
+  :is(p, li, td, th, blockquote, dt, dd, figcaption, summary, .rst-callout-body)[dir="ltr"],
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content)
+  :is(p, li, td, th, blockquote, dt, dd, figcaption, summary, .rst-callout-body)[data-rst-dir="ltr"] {
+  font-family: var(--ms-font-english);
+  font-size: var(--ms-font-size-en, 16px);
+  --ms-heading-base: var(--ms-font-size-en, 16px);
+}
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content)
+  :is(p, li, td, th, blockquote, dt, dd, figcaption, summary, .rst-callout-body)[dir="rtl"],
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content)
+  :is(p, li, td, th, blockquote, dt, dd, figcaption, summary, .rst-callout-body)[data-rst-dir="rtl"] {
+  font-family: var(--ms-font-persian);
+  font-size: var(--ms-font-size-fa, 16px);
+  --ms-heading-base: var(--ms-font-size-fa, 16px);
+}
+
+/* --------------------------------------------------------------------------
+   4. Headings
+   LTR headings keep the theme's heading voice (Inter for modern themes,
+   serif for Newsprint/Academic); RTL headings always use the Persian font.
+   -------------------------------------------------------------------------- */
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content) :is(h1, h2, h3, h4, h5, h6) {
+  font-family: var(--ms-doc-heading-font);
+  font-weight: var(--ms-doc-heading-weight);
+  color: var(--ms-doc-heading-fg);
+}
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content)
+  :is(h1, h2, h3, h4, h5, h6):is([dir="ltr"], [data-rst-dir="ltr"]) {
+  --ms-heading-base: var(--ms-font-size-en, 16px);
+  letter-spacing: -0.01em;
+}
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content)
+  :is(h1, h2, h3, h4, h5, h6):is([dir="rtl"], [data-rst-dir="rtl"]) {
+  --ms-heading-base: var(--ms-font-size-fa, 16px);
+  font-family: var(--ms-font-persian);
+  letter-spacing: 0;
+}
+
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content) h1 {
+  font-size: calc(var(--ms-heading-base, 16px) * 1.9);
+  line-height: 1.3;
+  padding-block-end: 0.3em;
+  border-block-end: 1px solid var(--ms-doc-h1-rule);
+}
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content) h2 {
+  font-size: calc(var(--ms-heading-base, 16px) * 1.5);
+  line-height: 1.35;
+  padding-block-end: 0.25em;
+  border-block-end: 1px solid var(--ms-doc-h2-rule);
+}
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content) h3 {
+  font-size: calc(var(--ms-heading-base, 16px) * 1.25);
+  line-height: 1.4;
+}
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content) h4 {
+  font-size: calc(var(--ms-heading-base, 16px) * 1.1);
+  line-height: 1.45;
+}
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content) h5 {
+  font-size: calc(var(--ms-heading-base, 16px) * 1);
+  line-height: 1.5;
+}
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content) h6 {
+  font-size: calc(var(--ms-heading-base, 16px) * 0.95);
+  line-height: 1.5;
+  color: var(--ms-doc-blockquote-fg);
+}
+
+/* --------------------------------------------------------------------------
+   5. Inline content
+   -------------------------------------------------------------------------- */
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content) a {
+  color: var(--ms-doc-link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--ms-doc-link) 45%, transparent);
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.22em;
+}
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content) a:hover {
+  color: var(--ms-doc-link-hover);
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 0.1em;
+}
+
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content) mark {
+  background: color-mix(in srgb, var(--ms-doc-link) 22%, transparent);
+  color: inherit;
+  padding-inline: 0.15em;
+  border-radius: 3px;
+}
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content) kbd {
+  font-family: var(--ms-font-code);
+  font-size: 0.82em;
+  padding: 0.1em 0.4em;
+  border: 1px solid var(--ms-doc-table-border);
+  border-block-end-width: 2px;
+  border-radius: 4px;
+  background: var(--ms-doc-code-block-bg);
+  color: var(--ms-doc-fg);
+}
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content) :is(del, s) {
+  color: var(--ms-doc-blockquote-fg);
+}
+
+/* Inline code: always the configured code font, isolated LTR. */
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content) code {
+  font-family: var(--ms-font-code);
+  font-size: calc(var(--ms-font-size-code, 15px) * 0.875);
+  background: var(--ms-doc-inline-code-bg);
+  color: var(--ms-doc-inline-code-fg);
+  padding: 0.14em 0.38em;
+  border-radius: calc(var(--rst-radius, 8px) * 0.6);
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content) pre code {
+  background: none;
+  color: inherit;
+  font-size: inherit;
+  padding: 0;
+  border-radius: 0;
+}
+
+/* --------------------------------------------------------------------------
+   6. Code blocks
+   -------------------------------------------------------------------------- */
+/* WYSIWYG code islands (CodeMirror inside ProseMirror) */
+.app .rst-editor .rst-wysiwyg .rst-island {
+  background: var(--ms-doc-code-block-bg);
+  border: 1px solid var(--ms-doc-code-border);
+  border-radius: var(--rst-radius);
+  color: var(--ms-doc-code-fg);
+}
+.app .rst-editor .rst-wysiwyg .rst-island:is(.ProseMirror-selectednode, :focus-within) {
+  border-color: var(--ms-doc-link);
+}
+.app .rst-editor .rst-wysiwyg .rst-island-header {
+  background: var(--ms-doc-code-block-bg);
+  color: var(--ms-doc-blockquote-fg);
+  border-block-end: 1px solid var(--ms-doc-code-border);
+}
+.app .rst-editor .rst-wysiwyg .rst-island .cm-editor {
+  background: transparent;
+  color: var(--ms-doc-code-fg);
+  font-size: var(--ms-font-size-code, 15px);
+  line-height: 1.6;
+}
+.app .rst-editor .rst-wysiwyg .rst-island .cm-editor .cm-scroller,
+.app .rst-editor .rst-wysiwyg .rst-island .cm-editor .cm-line {
+  font-family: var(--ms-font-code);
+  line-height: 1.6;
+}
+.app .rst-editor .rst-wysiwyg .rst-island .cm-editor .cm-content {
+  caret-color: var(--ms-doc-link);
+  padding-block: 0.65rem;
+}
+.app .rst-editor .rst-wysiwyg .rst-island-preview {
+  background: var(--ms-doc-code-block-bg);
+  border-block-start-color: var(--ms-doc-code-border);
+  font-family: var(--ms-font-code);
+  font-size: calc(var(--ms-font-size-code, 15px) * 0.94);
+  line-height: 1.6;
+  color: var(--ms-doc-code-fg);
+}
+.app .rst-editor .rst-wysiwyg .rst-island-preview :is(pre, code) {
+  font-family: var(--ms-font-code);
+}
+
+/* Preview fenced code blocks */
+.app .rst-editor .rst-preview .rst-content :is(.rst-code-block, pre) {
+  background: var(--ms-doc-code-block-bg);
+  border: 1px solid var(--ms-doc-code-border);
+  border-radius: var(--rst-radius);
+  color: var(--ms-doc-code-fg);
+}
+.app .rst-editor .rst-preview .rst-content .rst-code-block > pre {
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+.app .rst-editor .rst-preview .rst-content .rst-code-header {
+  color: var(--ms-doc-blockquote-fg);
+  border-block-end: 1px solid var(--ms-doc-code-border);
+  font-family: var(--ms-font-code);
+}
+.app .rst-editor .rst-preview .rst-content pre {
+  font-family: var(--ms-font-code);
+  font-size: var(--ms-font-size-code, 15px);
+  line-height: 1.6;
+  padding: 0.875rem 1.1rem;
+}
+
+/* --------------------------------------------------------------------------
+   7. Blockquotes and callouts
+   -------------------------------------------------------------------------- */
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content) blockquote {
+  margin-inline: 0;
+  padding-block: 0.4em;
+  padding-inline: 1.1em;
+  background: var(--ms-doc-blockquote-bg);
+  border-inline-start: 4px solid var(--ms-doc-blockquote-border);
+  border-start-end-radius: var(--rst-radius);
+  border-end-end-radius: var(--rst-radius);
+  color: var(--ms-doc-blockquote-fg);
+}
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content) blockquote > :first-child {
+  margin-block-start: 0;
+}
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content) blockquote > :last-child {
+  margin-block-end: 0;
+}
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content) .rst-callout {
+  background: var(--ms-doc-blockquote-bg);
+}
+
+/* --------------------------------------------------------------------------
+   8. Tables
+   -------------------------------------------------------------------------- */
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content) table {
+  border-collapse: collapse;
+}
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content) :is(th, td) {
+  border: 1px solid var(--ms-doc-table-border);
+  padding: 0.45em 0.8em;
+}
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content) th {
+  background: var(--ms-doc-table-head-bg);
+  font-weight: 600;
+}
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content) tbody tr:nth-child(2n) {
+  background: var(--ms-doc-table-stripe);
+}
+
+/* --------------------------------------------------------------------------
+   9. Rules, lists, images, math
+   -------------------------------------------------------------------------- */
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content) hr {
+  height: 1px;
+  border: 0;
+  background: var(--ms-doc-hr);
+  margin-block: 2.2em;
+}
+.app .rst-editor .rst-wysiwyg .ProseMirror hr.ProseMirror-selectednode {
+  background: var(--ms-doc-link);
+}
+
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content) li::marker {
+  color: var(--ms-doc-blockquote-fg);
+}
+.app .rst-editor .rst-wysiwyg .ProseMirror .rst-task-check input,
+.app .rst-editor .rst-preview .rst-content .task-list-item input[type="checkbox"] {
+  accent-color: var(--ms-doc-link);
+}
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content) img {
+  max-width: 100%;
+  height: auto;
+  border-radius: calc(var(--rst-radius) * 0.75);
+}
+
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content) .rst-math-display {
+  direction: ltr;
+  overflow-x: auto;
+  color: var(--ms-doc-fg);
+}
+.app .rst-editor :is(.rst-wysiwyg .ProseMirror, .rst-preview .rst-content) .rst-math-inline {
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+/* --------------------------------------------------------------------------
+   10. Selection
+   -------------------------------------------------------------------------- */
+.app .rst-editor .rst-wysiwyg .ProseMirror::selection,
+.app .rst-editor .rst-wysiwyg .ProseMirror ::selection,
+.app .rst-editor .rst-preview .rst-content::selection,
+.app .rst-editor .rst-preview .rst-content ::selection {
+  background: var(--ms-doc-selection);
+}
+.app .rst-editor .rst-wysiwyg .ProseMirror .selectedCell::after {
+  background: var(--ms-doc-selection);
+}
+
+/* --------------------------------------------------------------------------
+   11. Source (Markdown) editor
+   -------------------------------------------------------------------------- */
+.app .rst-editor .rst-source {
+  background: var(--ms-doc-bg);
+  color: var(--ms-doc-fg);
+}
+.app .rst-editor .rst-source > .cm-editor {
+  width: 100%;
+  max-width: calc(var(--ms-content-width, 50rem) + 2 * var(--ms-page-pad-x, 3rem) + 3.5rem);
+  margin-inline: auto;
+  background: var(--ms-doc-bg);
+  color: var(--ms-doc-fg);
+  font-size: var(--ms-font-size-code, 15px);
+  line-height: 1.65;
+}
+.app .rst-editor .rst-source .cm-scroller {
+  font-family: var(--ms-font-code);
+  line-height: 1.65;
+}
+.app .rst-editor .rst-source .cm-editor.rst-source-mono .cm-content {
+  font-family: var(--ms-font-code);
+  font-size: var(--ms-font-size-code, 15px);
+  line-height: 1.65;
+  padding-top: var(--ms-page-pad-y, 2.5rem);
+  padding-bottom: 8rem;
+  caret-color: var(--ms-doc-link);
+}
+.app .rst-editor .rst-source .cm-editor.rst-source-mono .cm-line {
+  font-family: var(--ms-font-code);
+  line-height: 1.65;
+}
+.app .rst-editor .rst-source .cm-gutters {
+  background: var(--ms-doc-code-block-bg);
+  color: var(--ms-doc-blockquote-fg);
+  border-inline-end: 1px solid var(--ms-doc-code-border);
+  font-family: var(--ms-font-code);
+  font-size: calc(var(--ms-font-size-code, 15px) * 0.82);
+  line-height: calc(var(--ms-font-size-code, 15px) * 1.65);
+  padding-top: var(--ms-page-pad-y, 2.5rem);
+}
+.app .rst-editor .rst-source .cm-activeLine {
+  background: color-mix(in srgb, var(--ms-doc-link) 5%, transparent);
+}
+.app .rst-editor .rst-source .cm-activeLineGutter {
+  background: transparent;
+  color: var(--ms-doc-fg);
+}
+.app .rst-editor .rst-source ::selection {
+  background: var(--ms-doc-selection);
+}
+.app .rst-editor .rst-source .cm-cursor,
+.app .rst-editor .rst-source .cm-dropCursor {
+  border-inline-start-color: var(--ms-doc-link);
+}
+.app .rst-editor .rst-source .cm-selectionBackground,
+.app .rst-editor .rst-source.cm-focused .cm-selectionBackground,
+.app .rst-editor .rst-source .cm-content ::selection {
+  background: var(--ms-doc-selection);
+  background-color: var(--ms-doc-selection);
+}
+
+/* Synced split preview badge on narrow windows keeps theme colors. */
+.app .rst-editor .rst-split-tabs {
+  background: var(--ms-bar-bg);
+  border-block-end: 1px solid var(--ms-border);
+}

@@ -1,0 +1,90 @@
+/* ==========================================================================
+   Theme: Night
+   A calm midnight palette with a noticeably narrower reading column. Original CSS for Raasta.
+   ========================================================================== */
+
+:root[data-theme="night"] {
+  color-scheme: dark;
+
+  /* Application chrome */
+  --ms-bg: #10131a;
+  --ms-bar-bg: #0b0e14;
+  --ms-surface: #171c26;
+  --ms-surface-2: #1f2633;
+  --ms-fg: #d6dce8;
+  --ms-fg-muted: #8791a5;
+  --ms-border: #262e3d;
+  --ms-accent: #7c9cf5;
+  --ms-accent-fg: #0b0e14;
+  --ms-accent-soft: rgba(124, 156, 245, 0.16);
+  --ms-danger: #f07178;
+  --ms-shadow: 0 10px 28px rgba(4, 6, 10, 0.65);
+  --ms-font-ui: var(--ms-ui-font, "Inter Variable", "Vazirmatn Variable", -apple-system, "Segoe UI", "Noto Sans", system-ui, sans-serif);
+
+  /* Document design tokens */
+  --ms-content-width: 44rem;
+  --ms-page-pad-y: 3rem;
+  --ms-page-pad-x: 3rem;
+  --ms-doc-bg: #10131a;
+  --ms-doc-fg: #d6dce8;
+  --ms-doc-heading-fg: #eef1f8;
+  --ms-doc-heading-font: var(--ms-font-english, "Inter Variable", "Vazirmatn Variable", "Segoe UI", Arial, sans-serif);
+  --ms-doc-heading-weight: 700;
+  --ms-doc-h1-rule: transparent;
+  --ms-doc-h2-rule: #262e3d;
+  --ms-doc-link: #82aaff;
+  --ms-doc-link-hover: #a5c0ff;
+  --ms-doc-inline-code-bg: rgba(255, 255, 255, 0.07);
+  --ms-doc-inline-code-fg: #e3e8f2;
+  --ms-doc-code-block-bg: #0c0f15;
+  --ms-doc-code-border: #232b3a;
+  --ms-doc-code-fg: #d6dce8;
+  --ms-doc-blockquote-bg: rgba(124, 156, 245, 0.06);
+  --ms-doc-blockquote-border: #3a4a6b;
+  --ms-doc-blockquote-fg: #9aa6bd;
+  --ms-doc-table-head-bg: #171c26;
+  --ms-doc-table-border: #2a3242;
+  --ms-doc-table-stripe: rgba(255, 255, 255, 0.02);
+  --ms-doc-hr: #2a3242;
+  --ms-doc-selection: rgba(124, 156, 245, 0.32);
+}
+
+:root[data-theme="night"] .rst-editor {
+  --rst-bg: var(--ms-doc-bg);
+  --rst-fg: var(--ms-doc-fg);
+  --rst-accent: var(--ms-doc-link);
+  --rst-selection: var(--ms-doc-selection);
+  --rst-code-bg: var(--ms-doc-inline-code-bg);
+  --rst-surface: #171c26;
+  --rst-surface-2: #1f2633;
+  --rst-fg: #d6dce8;
+  --rst-fg-muted: #8791a5;
+  --rst-border: #262e3d;
+  --rst-accent: #7c9cf5;
+  --rst-accent-fg: #0b0e14;
+  --rst-danger: #f07178;
+  --rst-warning: #ffcb6b;
+  --rst-success: #c3e88d;
+  --rst-shadow: 0 2px 6px rgba(4, 6, 10, 0.5), 0 12px 32px rgba(4, 6, 10, 0.65);
+  --rst-focus-ring: 0 0 0 2px #10131a, 0 0 0 4px rgba(124, 156, 245, 0.55);
+  --rst-invisible: #ffcb6b;
+  --rst-gutter-bg: #0d1017;
+  --rst-active-line: rgba(124, 156, 245, 0.07);
+  --rst-radius: 8px;
+  --rst-syntax-keyword: #c792ea;
+  --rst-syntax-string: #c3e88d;
+  --rst-syntax-number: #f78c6c;
+  --rst-syntax-comment: #6b7a90;
+  --rst-syntax-function: #82aaff;
+  --rst-syntax-type: #ffcb6b;
+  --rst-syntax-property: #89ddff;
+
+  /* Typography follows the user's settings; theme values are the fallback. */
+  --rst-font-size: var(--ms-font-size-en, 17px);
+  --rst-line-height: var(--ms-line-height, 1.7);
+  --rst-ui-font-size: 13px;
+  --rst-font-sans: var(--ms-font-persian, "Vazirmatn Variable", "Noto Sans Arabic", Tahoma, sans-serif);
+  --rst-content-font: var(--ms-font-english, "Inter Variable", "Vazirmatn Variable", "Segoe UI", Arial, sans-serif);
+  --rst-font-mono: var(--ms-font-code, "JetBrains Mono Variable", Consolas, "Liberation Mono", monospace);
+  --rst-content-font-mono: var(--ms-font-code, "JetBrains Mono Variable", Consolas, "Liberation Mono", monospace);
+}
