@@ -58,6 +58,10 @@ A single-document desktop Markdown editor with:
 | Raasta | 1.0.0 — `@raasta/react`, `@raasta/core`, `@raasta/editor`, `@raasta/renderer`, `@raasta/source`, `@raasta/wysiwyg` (all 1.0.0) |
 | Font | @fontsource-variable/vazirmatn 6.0.2 (bundled; Arabic + Latin subsets loaded) |
 
+The measurements and functional checks in §2–§9 describe the 0.1.0 PoC on this
+machine. The 1.0 update in §10.2 adds Linux build and launch smoke tests on
+Ubuntu 26.04 x64 (WebKitGTK); performance was not re-measured on Linux.
+
 ### 1.3 Method
 
 - **Browser build (production bundle, `vite preview`, `VITE_DEBUG_HOOK=1`)** —
@@ -69,8 +73,9 @@ A single-document desktop Markdown editor with:
   keyboard input and window messages.
 - **Final release build** — rebuilt without `VITE_DEBUG_HOOK`; confirmed the
   debug hook is absent (`"__markdownStudio" in window === false`).
-- **Not done:** no measurement on Linux; no long-duration/soak test; no
-  multi-run statistics; no accessibility audit beyond the UIA tree dump.
+- **Not done:** no measurement on Linux (the 1.0.0 update added Linux build and
+  launch smoke tests only, §10.2); no long-duration/soak test; no multi-run
+  statistics; no accessibility audit beyond the UIA tree dump.
 
 ---
 
@@ -273,12 +278,14 @@ on the project. Exit code `0`.
 
 - **Windows:** built, launched and functionally verified on Windows 10 build
   26300 with WebView2 159 (see §5.2).
-- **Linux (Ubuntu/Kubuntu):** **not executed** — no Linux machine was available
-  for this evaluation. Nothing in the app is Windows-specific (Tauri 2, the
-  Tauri dialog/fs plugins and the frontend are cross-platform), and README
-  gives the Tauri 2 prerequisites and build commands, but Linux behaviour
-  (WebKitGTK rendering of RTL, font loading, native dialogs) is unverified
-  and must be tested before claiming Linux support.
+- **Linux (Ubuntu/Kubuntu):** **not executed for the 0.1.0 PoC** — no Linux
+  machine was available for this evaluation. Nothing in the app is
+  Windows-specific (Tauri 2, the Tauri dialog/fs plugins and the frontend are
+  cross-platform), and README gives the Tauri 2 prerequisites and build
+  commands, but Linux behaviour (WebKitGTK rendering of RTL, font loading,
+  native dialogs) was unverified at that point. The 1.0.0 update built and
+  smoke-tested Linux packages on Ubuntu 26.04 x64 (§10.2); Linux performance
+  and automated native-dialog checks remain unverified.
 - The frontend also runs in a plain browser with a fallback file path
   (`<input type=file>` / download) that was used for most automated checks.
 
@@ -399,7 +406,9 @@ Always evaluate Raasta with a production build.
    intentional); automatic mode removes it.
 7. **Typora themes cannot be imported as-is** — see `THEME_COMPATIBILITY.md`.
    The four themes are original CSS for Raasta's documented theming API.
-8. **Linux is unverified** (§5.5).
+8. **Linux is unverified** for the 0.1.0 PoC (§5.5); packaging and launch
+   smoke tests were added in 1.0.0 (§10.2), while Linux performance and native
+   dialog checks remain unverified.
 9. **Broad fs scope:** the capability grants `fs:scope` `**` because the native
    dialog can return any path; acceptable for a PoC, should be narrowed for
    production. CSP is `null` in `tauri.conf.json`.
@@ -450,11 +459,15 @@ Always evaluate Raasta with a production build.
    installers in CI on Windows (NSIS/MSI) and Linux (deb/rpm/AppImage) where
    the bundler downloads and packaging tools are available; add an
    end-to-end smoke test of the kind used in §5.2 (launch exe → CDP →
-   open/type/save/close).
+   open/type/save/close). 1.0.0 added Windows NSIS and Linux AppImage/deb
+   builds plus launch smoke tests (§10.2); CI automation is still missing.
 6. **Linux verification:** run the RTL document and themes on WebKitGTK
    (Ubuntu 24.04) — bidi layout, font fallback (Vazirmatn), CodeMirror line
    numbers on the right, and the native GTK dialogs must be checked there
-   before claiming Linux support.
+   before claiming Linux support. Partially addressed in 1.0.0: packages build
+   and launch on Ubuntu 26.04 x64 and render a Persian/English document
+   (§10.2); theme-by-theme checks, native GTK dialogs and large-document
+   performance on WebKitGTK are still to be checked.
 7. **Expose Raasta features that fit a minimal Typora-like app** rather than
    writing them: find/replace (CodeMirror search is already in the engine
    dependencies), outline/quick-open as an optional panel, export/print,
@@ -500,7 +513,8 @@ What does not work or needs attention:
   grouping and source-list quirks exist; Typora themes are not importable.
 - GPL-3.0-only licensing of Raasta propagates to the product unless licensed
   otherwise.
-- Linux was not tested in this evaluation.
+- Linux was not tested in this 0.1.0 evaluation; the 1.0.0 update adds Linux
+  package builds and launch smoke tests (§10.2).
 
 ---
 
@@ -562,7 +576,8 @@ outdated.
   single-document UI and screenshots describe 0.1.0 only.
 - **Tests:** 100 Vitest unit tests (`npm test`) and 12 Rust tests
   (`cargo test` in `src-tauri`) pass; `npm run typecheck` and `npm run build`
-  pass.
+  pass. The same frontend tests, typecheck, production build and
+  `cargo test --release` (12 tests) also pass on Linux.
 - **Windows build (verified 1.0.0):** `npm run tauri build` finished with exit
   code 0, producing `src-tauri/target/release/markdown-studio.exe` and the NSIS
   installer `src-tauri/target/release/bundle/nsis/Markdown Studio_1.0.0_x64-setup.exe`
@@ -571,7 +586,32 @@ outdated.
   produced. The built release exe was launch-smoke-tested: it started without
   crashing, stayed running for at least 5 seconds (38 MB working set) and
   created `%APPDATA%\com.markdownstudio.app\session.json`.
+- **Linux build (verified 1.0.0):** on Ubuntu 26.04 x64,
+  `npx tauri build --bundles appimage,deb` finished with exit code 0,
+  producing `src-tauri/target/release/markdown-studio` (17,257,040 bytes), the
+  Debian package `src-tauri/target/release/bundle/deb/Markdown Studio_1.0.0_amd64.deb`
+  (7,537,676 bytes / 7.19 MiB) and the AppImage
+  `src-tauri/target/release/bundle/appimage/Markdown Studio_1.0.0_amd64.AppImage`
+  (91,089,400 bytes / 86.87 MiB). The `.deb` depends on `libwebkit2gtk-4.1-0`
+  and `libgtk-3-0`, installs `file-icon.ico` and the `gstreamer-1.0` asset
+  plugin under `/usr/lib/Markdown Studio/`, a `.desktop` entry
+  (`Exec=markdown-studio %F`, `MimeType=text/markdown`) and hicolor icons.
+  Because the build host is Ubuntu 26.04 (glibc 2.43), the executable requires
+  `GLIBC_2.39` and the libraries bundled into the AppImage require
+  `GLIBC_2.43`; the `.deb` is usable on glibc 2.39+ systems, while the AppImage
+  targets glibc 2.43+ systems.
+- **Linux launch smoke test (verified 1.0.0):** the release executable, the
+  payload extracted from the `.deb` and the AppImage (both directly with FUSE
+  and with `APPIMAGE_EXTRACT_AND_RUN=1`) started on X11/WebKitGTK, opened a
+  Markdown file passed on the command line (window title
+  `smoke-test.md — Markdown Studio`), created
+  `~/.local/share/com.markdownstudio.app/session.json`, and rendered a
+  Persian/English document (heading, list, code block) correctly in the
+  Visual editor. The system `text/markdown` MIME globs map `.md`, `.markdown`
+  and `.mkd` (not `.mdown`), so `.mdown` file association is Windows-only.
 - **Not re-measured / not verified in 1.0:** the PoC performance numbers in §6
-  were not re-run; Linux packages (AppImage/deb) are configured but were not
-  built on the Windows machine; the 1.0 installer was built but not executed
-  through an install/uninstall cycle in this update.
+  were not re-run on either Windows or Linux; Linux was build- and
+  launch-smoke-tested only (no theme-by-theme check, native GTK dialog
+  automation or performance measurement on WebKitGTK); the Windows and Linux
+  installers were built but not executed through an install/uninstall cycle
+  in this update.

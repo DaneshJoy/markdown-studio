@@ -302,15 +302,19 @@ npm run tauri build
 ```
 
 `src-tauri/tauri.linux.conf.json` sets `bundle.targets` to
-`["appimage", "deb"]`. Expected outputs:
-`src-tauri/target/release/bundle/appimage/*.AppImage` and
-`src-tauri/target/release/bundle/deb/*.deb`, plus the
-`src-tauri/target/release/markdown-studio` executable.
+`["appimage", "deb"]`. Outputs (verified for 1.0.0 on Ubuntu 26.04 x64):
 
-Linux packages were **not** built on the Windows development machine for 1.0.0;
-treat the Linux build as configured but unverified until run on a Linux host.
-AppImage bundling needs FUSE or `--appimage-extract` on the test machine, and
-deb bundling needs `dpkg-deb`.
+- `src-tauri/target/release/markdown-studio` (17.3 MB)
+- `src-tauri/target/release/bundle/deb/Markdown Studio_1.0.0_amd64.deb`
+  (7.19 MiB)
+- `src-tauri/target/release/bundle/appimage/Markdown Studio_1.0.0_amd64.AppImage`
+  (86.87 MiB)
+
+The first bundling run downloads `linuxdeploy`, `linuxdeploy-plugin-appimage`
+and `AppRun` from GitHub release assets, so it needs network access. AppImage
+bundling needs FUSE on the test machine (or `--appimage-extract-and-run`), and
+deb bundling needs `dpkg-deb`. Build one bundle type at a time with
+`npx tauri build --bundles deb` or `npx tauri build --bundles appimage`.
 
 ### Icons and branding
 
@@ -350,7 +354,10 @@ Before calling a release done, run at least:
    - verify `%APPDATA%\com.markdownstudio.app\` contains `settings.json`,
      `session.json`, `themes/`, `recovery/`;
    - in the installed build, double-click an associated `.md` file and check the
-     icon and that the file opens in a tab.
+     icon and that the file opens in a tab;
+   - on Linux, launch the built executable, the payload extracted from the
+     `.deb` and the AppImage with a Markdown file argument; confirm the window
+     opens with the file loaded and Persian/English content renders.
 
 Do not claim desktop behaviour from a compile alone; record what was actually
 run, in which mode, and on which OS.

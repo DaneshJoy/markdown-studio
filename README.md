@@ -219,9 +219,21 @@ installation, but file associations are only registered by the installer.
 
 ### Linux
 
-Linux packages (`.deb`, `.AppImage`) are not attached to Windows-built releases
-yet; build them from source on Linux as described in
-[Building the desktop app](#building-the-desktop-app).
+Download the latest release from [GitHub Releases](https://github.com/DaneshJoy/markdown-studio/releases):
+
+- **AppImage (portable):** download `Markdown-Studio_<version>_amd64.AppImage`,
+  make it executable (`chmod +x Markdown-Studio_<version>_amd64.AppImage`) and
+  run it. No installation is required, and the GTK/WebKitGTK libraries are
+  bundled. If FUSE is unavailable, run it with `--appimage-extract-and-run`.
+- **Debian/Ubuntu package:** download `markdown-studio_<version>_amd64.deb` and
+  install it with
+  `sudo apt install ./markdown-studio_<version>_amd64.deb`. The package adds the
+  application-menu entry, icons and a handler for Markdown documents
+  (`text/markdown`: `.md`, `.markdown`, `.mkd`), and depends on
+  `libwebkit2gtk-4.1-0` and `libgtk-3-0`.
+
+Linux packages for 1.0.0 are built and verified on Ubuntu 26.04 x64; see
+"Known limitations" for the glibc baseline of the `.deb` and AppImage.
 
 ## Prerequisites
 
@@ -309,13 +321,17 @@ npm run tauri build
 ```
 
 `src-tauri/tauri.linux.conf.json` sets the bundle targets to `appimage` and
-`deb`. Outputs:
+`deb`. Outputs (verified for 1.0.0 on Ubuntu 26.04 x64):
 
-- executable: `src-tauri/target/release/markdown-studio`
-- packages: `src-tauri/target/release/bundle/deb/*.deb` and
-  `src-tauri/target/release/bundle/appimage/*.AppImage`
+- executable: `src-tauri/target/release/markdown-studio` (17.3 MB)
+- Debian package: `src-tauri/target/release/bundle/deb/Markdown Studio_1.0.0_amd64.deb` (7.19 MiB)
+- AppImage: `src-tauri/target/release/bundle/appimage/Markdown Studio_1.0.0_amd64.AppImage` (86.87 MiB)
 
-Linux packages must be built on a Linux machine; see "Known limitations".
+The first AppImage build downloads `linuxdeploy`, its AppImage plugin and the
+AppRun helper from GitHub release assets, so it needs network access. AppImage
+bundling needs FUSE on the test machine (or `--appimage-extract-and-run`), and
+deb bundling needs `dpkg-deb`. To build one bundle type, use
+`npx tauri build --bundles deb` or `npx tauri build --bundles appimage`.
 
 ## Project structure
 
@@ -416,9 +432,15 @@ markdown-studio/
   warning so Settings → Typography stays authoritative; only `.md-*`,
   `#write` and CodeMirror-class selectors listed in
   [`docs/THEME_COMPATIBILITY.md`](docs/THEME_COMPATIBILITY.md) are mapped.
-- **Linux packages** must be produced on Linux; they were configured
-  (`tauri.linux.conf.json`: AppImage + deb) but not built on the Windows
-  development machine used for 1.0.0.
+- **Linux packaging:** Linux packages must be built on a Linux machine (they
+  are produced by `npm run tauri build` and attached to the GitHub release).
+  The 1.0.0 packages are built on Ubuntu 26.04 x64 (glibc 2.43): the AppImage
+  bundles libraries from that system and therefore requires glibc 2.43+, while
+  the `.deb` binary requires glibc 2.39+ (Ubuntu 24.04 or newer) plus
+  `libwebkit2gtk-4.1-0` and `libgtk-3-0`. Rebuild on an older distribution if
+  you need an older glibc baseline. The `.mdown` extension is associated by the
+  Windows installer only — the Linux desktop entry uses the shared
+  `text/markdown` MIME type, which maps `.md`, `.markdown` and `.mkd`.
 - **Out of scope by design:** accounts, cloud sync, collaboration, graph
   database, plugin marketplace, built-in AI, complex note systems, PDF/HTML
   export, global full-text search index.

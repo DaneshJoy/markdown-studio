@@ -20,12 +20,22 @@ background services.
 
 ### Linux
 
-Build the packages on a Linux machine (see
-[`DEVELOPMENT.md`](DEVELOPMENT.md#linux)) — the Tauri config produces a `.deb`
-package and an `.AppImage`:
+Download the Linux release from
+[GitHub Releases](https://github.com/DaneshJoy/markdown-studio/releases):
 
-- install with `sudo apt install ./markdown-studio_1.0.0_amd64.deb`, or
-- make the `.AppImage` executable and run it directly.
+- **AppImage (portable):** `Markdown-Studio_1.0.0_amd64.AppImage`. Make it
+  executable (`chmod +x Markdown-Studio_1.0.0_amd64.AppImage`) and run it. No
+  installation is required, and the GTK/WebKitGTK libraries are bundled. If
+  FUSE is unavailable, run it with `--appimage-extract-and-run`.
+- **Debian/Ubuntu package:** `markdown-studio_1.0.0_amd64.deb`. Install with
+  `sudo apt install ./markdown-studio_1.0.0_amd64.deb`; this adds the
+  application-menu entry, icons and a handler for Markdown documents
+  (`text/markdown`: `.md`, `.markdown`, `.mkd`). The package needs
+  `libwebkit2gtk-4.1-0` and `libgtk-3-0`, which `apt` installs automatically.
+
+The 1.0.0 Linux packages are built and verified on Ubuntu 26.04 x64. The
+AppImage bundles libraries from that system (glibc 2.43+); the `.deb` binary
+requires glibc 2.39+ (Ubuntu 24.04 or newer). See §17 for details.
 
 ### Starting the app
 
@@ -631,8 +641,12 @@ telemetry, accounts or sync.
 - **Custom Typora themes** are adapted, not drop-in: imports, font faces,
   external URLs, scripts and root/#write typography rules are removed or
   skipped with warnings. Original files are never modified.
-- **Linux packages** (AppImage/deb) are configured in the repository but were
-  not built on the Windows development machine used for 1.0.0; verify on Linux.
+- **Linux file associations and glibc baseline:** the desktop entry uses the
+  shared `text/markdown` MIME type, which maps `.md`, `.markdown` and `.mkd`;
+  `.mdown` file association is installed by the Windows installer only. The
+  1.0.0 packages are built on Ubuntu 26.04 x64 (glibc 2.43): the AppImage
+  requires glibc 2.43+ and the `.deb` binary requires glibc 2.39+ (Ubuntu 24.04
+  or newer); rebuild on an older distribution for older systems.
 - **Out of scope by design:** accounts, cloud sync, collaboration, graph view,
   plugin marketplace, built-in AI, note databases, PDF/HTML export, global
   full-text search across the disk.

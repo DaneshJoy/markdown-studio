@@ -126,8 +126,10 @@ and Linux.
 - Windows build: portable `markdown-studio.exe` and NSIS installer
   `Markdown Studio_1.0.0_x64-setup.exe` (4.76 MiB, verified on Windows 10
   0.26300 x64).
-- Linux bundle configuration for AppImage and `.deb`
-  (`tauri.linux.conf.json`); packages must be built on Linux.
+- Linux build: AppImage `Markdown Studio_1.0.0_amd64.AppImage` (86.87 MiB) and
+  Debian package `Markdown Studio_1.0.0_amd64.deb` (7.19 MiB), built from
+  `tauri.linux.conf.json` and verified on Ubuntu 26.04 x64 (glibc 2.43
+  baseline; see Known issues).
 - Documentation set: `README.md`, `ARCHITECTURE.md`, `DEVELOPMENT.md`,
   `USER_GUIDE.md`, `CHANGELOG.md`, updated `docs/THEME_COMPATIBILITY.md` and
   release notes added to `docs/TECHNICAL_EVALUATION.md` and
@@ -141,6 +143,11 @@ and Linux.
   theme service and session/recovery services.
 - 12 Rust unit tests for command validation, atomic writes, encodings, theme
   import and launch arguments.
+- Linux release smoke test on Ubuntu 26.04 x64: `npm test`, `npm run typecheck`,
+  `npm run build` and `cargo test --release` pass; the release executable, the
+  `.deb` payload and the AppImage (FUSE and `--appimage-extract-and-run`) start
+  in WebKitGTK, open a Markdown file passed on the command line and render
+  Persian/English content in the editor.
 
 ### Fixed
 
@@ -186,8 +193,12 @@ and Linux.
   is preserved; Source-mode text is saved verbatim.
 - Very large documents (5,000 lines) are slow in Visual mode; see
   `docs/TECHNICAL_EVALUATION.md`.
-- Linux AppImage/deb packages are configured but were not built on the
-  Windows development machine for this release.
+- Linux desktop entries use the shared `text/markdown` MIME type, which maps
+  `.md`, `.markdown` and `.mkd`; `.mdown` file association is installed by the
+  Windows installer only.
+- Linux packages are built on Ubuntu 26.04 x64 (glibc 2.43): the AppImage
+  bundles libraries from that system and requires glibc 2.43+, while the `.deb`
+  binary requires glibc 2.39+ (Ubuntu 24.04 or newer).
 - Windows configuration bundles NSIS only; no MSI is produced.
 - Custom Typora themes are adapted with documented limitations (no `@import`,
   `@font-face`, external URLs, scripts or root/`#write` typography).

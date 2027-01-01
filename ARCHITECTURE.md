@@ -472,6 +472,7 @@ a fixed file name or validated component.
   `noUnusedParameters`, `verbatimModuleSyntax`) and `npm run build` (typecheck
   + Vite production build).
 - **Manual/desktop checks:** browser-mode Playwright probes for RTL, themes and
-  custom themes; desktop exe and installer built with `npm run tauri build`.
+  custom themes; desktop executable and installers/packages built with
+  `npm run tauri build` (Windows exe + NSIS installer; Linux AppImage + `.deb`).
   See [`docs/TECHNICAL_EVALUATION.md`](docs/TECHNICAL_EVALUATION.md) and
   [`docs/RTL_TEST_RESULTS.md`](docs/RTL_TEST_RESULTS.md).
