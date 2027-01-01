@@ -185,7 +185,7 @@ key codes so they keep working with a Persian keyboard layout.
 
 Download the latest release from [GitHub Releases](https://github.com/DaneshJoy/markdown-studio/releases):
 
-1. Download `Markdown Studio_<version>_x64-setup.exe` from the latest release.
+1. Download `Markdown-Studio_<version>_x64-setup.exe` from the latest release.
 2. Run the installer and follow the prompts.
 3. Launch **Markdown Studio** from the Start menu or the desktop shortcut.
 
