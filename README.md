@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="src/assets/logo.png" alt="Markdown Studio logo" width="128" height="128">
+</p>
+
 # Markdown Studio
 
 <div dir="rtl">
@@ -21,6 +25,20 @@ A lightweight, offline, Markdown desktop editor with first-class Persian, Englis
 Markdown Studio is a focused personal editor, not an Obsidian alternative: no
 accounts, no cloud, no collaboration, no graph database, no plugin marketplace,
 no built-in AI, no backend.
+
+## Screenshots
+
+| Visual mode (GitHub Light) | Source mode |
+| --- | --- |
+| ![Visual mode in GitHub Light](docs/screenshots/tauri-app-visual-github-light.png) | ![Source mode in GitHub Light](docs/screenshots/tauri-app-source-github-light.png) |
+
+| Split mode | Mixed RTL and LTR |
+| --- | --- |
+| ![Split mode in GitHub Light](docs/screenshots/split-github-light.png) | ![Mixed Persian RTL and English LTR formatting](docs/screenshots/visual-mixed-rtl-ltr.png) |
+
+| GitHub Dark theme | Tables, code and math |
+| --- | --- |
+| ![Visual mode in GitHub Dark](docs/screenshots/visual-github-dark.png) | ![Tables, fenced code and math in Visual mode](docs/screenshots/visual-table-code-math.png) |
 
 ## Features
 
