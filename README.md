@@ -1,5 +1,11 @@
 # Markdown Studio
 
+<div dir="rtl">
+
+یک ویرایشگر مارکداون سبک و آفلاین برای دسکتاپ با پشتیبانی کامل از فارسی، انگلیسی و متن‌های ترکیبی راست‌به‌چپ و چپ‌به‌راست — برای ویندوز و لینوکس.
+
+</div>
+
 A lightweight, offline, Markdown desktop editor with first-class Persian, English and mixed RTL/LTR support — built for Windows and Linux.
 
 - **Desktop shell:** Tauri 2 (Rust) — Windows 10/11 and Linux
