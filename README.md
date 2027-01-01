@@ -1,7 +1,6 @@
 # Markdown Studio
 
-A lightweight, offline, Typora-inspired Markdown desktop editor with first-class
-Persian, English and mixed RTL/LTR support — built for Windows and Linux.
+A lightweight, offline, Markdown desktop editor with first-class Persian, English and mixed RTL/LTR support — built for Windows and Linux.
 
 - **Desktop shell:** Tauri 2 (Rust) — Windows 10/11 and Linux
 - **Frontend:** React 19, TypeScript, Vite, Tailwind CSS v4, Zustand
@@ -404,3 +403,14 @@ markdown-studio/
 
 GPL-3.0-only. Raasta (`@raasta/*`) is licensed GPL-3.0-only. Bundled fonts:
 Vazirmatn, Inter and JetBrains Mono under the SIL Open Font License 1.1.
+
+## Acknowledgements
+
+- **[Raasta](https://github.com/ahmz1833/raasta)** — the Markdown editor engine
+  (`@raasta/core`, `@raasta/react`) that powers all editing, rendering and
+  syntax highlighting in Markdown Studio. If you cite this project, please also
+  cite the Raasta repository.
+- **[Typora](https://typora.io)** — inspiration for the WYSIWYG editing model,
+  minimal interface and custom CSS theme format (`#write`, `.md-*` selectors).
+  Markdown Studio is an independent project, not affiliated with or endorsed by
+  Typora.
